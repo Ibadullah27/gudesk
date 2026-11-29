@@ -36,7 +36,11 @@ app.use(rateLimit({
   }),
 }));
 
-app.get('/', (_req, res) => res.json({ data: { name: 'GU-DESK API', status: 'ok', health: '/health' } }));
+// People opening the API address in a browser are sent to the website; API clients still get JSON.
+app.get('/', (req, res) => {
+  if (req.accepts(['json', 'html']) === 'html') return res.redirect(302, env.CLIENT_ORIGIN);
+  return res.json({ data: { name: 'GU-DESK API', status: 'ok', health: '/health' } });
+});
 app.get('/health', (_req, res) => res.json({ data: { status: 'ok' } }));
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
