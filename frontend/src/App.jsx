@@ -6,6 +6,7 @@ import { RoleRoute } from './auth/RoleRoute.jsx';
 import NotificationCenter from './components/NotificationCenter.jsx';
 import BrandMark from './components/BrandMark.jsx';
 import { ToastProvider } from './components/ToastContext.jsx';
+import { useTheme } from './components/ThemeToggle.jsx';
 
 const ChangePasswordPage     = lazy(() => import('./pages/auth/ChangePasswordPage.jsx'));
 const ForgotPasswordPage     = lazy(() => import('./pages/auth/ForgotPasswordPage.jsx'));
@@ -88,17 +89,6 @@ function greeting() {
   if (hour < 12) return 'Good morning';
   if (hour < 18) return 'Good afternoon';
   return 'Good evening';
-}
-
-function useTheme() {
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem('gudesk-theme') === 'dark'; } catch { return false; }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : '';
-    try { localStorage.setItem('gudesk-theme', dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
-  }, [dark]);
-  return [dark, () => setDark((value) => !value)];
 }
 
 function NavButton({ item, active, onSelect }) {

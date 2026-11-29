@@ -2062,3 +2062,32 @@ h1 em { color: var(--crimson); font-style: normal; }
   .deadline-item { grid-template-columns: minmax(0, 1fr); }
   .deadline-kind-badge { justify-self: start; }
 }
+
+/* Light/dark switch on the sign-in page */
+.auth-theme-btn {
+  position: fixed;
+  z-index: 30;
+  top: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #111;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font: 600 12px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background .2s ease, color .2s ease, transform .15s ease;
+}
+.auth-theme-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.auth-theme-btn:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+[data-theme='dark'] .auth-theme-btn { border-color: #fff; background: #111; color: #fff; }
+@media (max-width: 860px) {
+  .auth-theme-btn { top: 14px; right: 14px; height: 36px; padding: 0 12px; }
+}

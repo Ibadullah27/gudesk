@@ -5,6 +5,7 @@ import { useAuth } from '../../auth/AuthProvider.jsx';
 import { loginSchema } from '../../auth/authSchemas.js';
 import FormField from '../../components/FormField.jsx';
 import BrandMark from '../../components/BrandMark.jsx';
+import ThemeToggle from '../../components/ThemeToggle.jsx';
 
 export default function LoginPage() {
   const { signIn } = useAuth();
@@ -30,6 +31,7 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page min-h-screen">
+      <ThemeToggle />
       <section className="auth-panel" aria-labelledby="login-title">
         <Link className="auth-brand" to="/" aria-label="GU-DESK home">
           <BrandMark />
