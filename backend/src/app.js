@@ -36,6 +36,7 @@ app.use(rateLimit({
   }),
 }));
 
+app.get('/', (_req, res) => res.json({ data: { name: 'GU-DESK API', status: 'ok', health: '/health' } }));
 app.get('/health', (_req, res) => res.json({ data: { status: 'ok' } }));
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
