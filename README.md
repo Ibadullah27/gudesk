@@ -117,6 +117,7 @@ Environment validation fails fast while placeholders remain. `.env` files are ig
 ### Phase 7: Grading and marks
 
 - Teachers can grade or regrade assignment submissions with marks and feedback; the `grade_submission` database function checks teacher course ownership, enforces the assignment maximum, and updates `graded_at` on every save.
+- Admins can open any course gradebook and export it from the Marks page (`/admin/marks`). This access is read only; grading stays with the course teacher.
 - The teacher gradebook combines assignment submissions and published quiz attempts, paginates enrolled students, shows pending/not submitted/in progress states distinctly, and exports the current page as CSV.
 - Students have a Marks workspace with per-course graded totals and percentages, assignment feedback, and explicit pending/unsubmitted/unfinished states. Percentages use graded assessments only; ungraded work is excluded from numerator and denominator.
 - Existing grading RPC, marks view, schema, and RLS policies in migrations 001, 002, and 004 cover this phase; no new migration was needed. Frontend build, backend syntax/schema checks, API health and unauthenticated route guards passed. Supabase-backed grade validation and view/RLS checks remain unverified here.

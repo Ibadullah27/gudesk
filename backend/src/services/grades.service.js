@@ -28,11 +28,12 @@ function assessmentRow(assessment, value, kind) {
 }
 
 class GradesService {
-  async teacherCourse(courseId, profile) {
+  async gradebookCourse(courseId, profile) {
     const { data, error } = await gradesRepository.findCourse(courseId);
     if (error) throw dbError(error);
     if (!data) throw new AppError(404, 'COURSE_NOT_FOUND', 'The course was not found.');
-    if (profile.role !== 'teacher' || data.teacher_id !== profile.id) throw new AppError(403, 'FORBIDDEN', 'Only the course teacher can view its gradebook.');
+    const canView = profile.role === 'admin' || (profile.role === 'teacher' && data.teacher_id === profile.id);
+    if (!canView) throw new AppError(403, 'FORBIDDEN', 'Only the course teacher or an administrator can view its gradebook.');
     return data;
   }
 
@@ -44,7 +45,7 @@ class GradesService {
   }
 
   async gradebook(courseId, filters, profile) {
-    const course = await this.teacherCourse(courseId, profile);
+    const course = await this.gradebookCourse(courseId, profile);
     const [rosterResult, assignmentsResult, quizzesResult] = await Promise.all([
       gradesRepository.listRoster(courseId, filters), gradesRepository.listAssignments(courseId), gradesRepository.listPublishedQuizzes(courseId),
     ]);
@@ -62,7 +63,7 @@ class GradesService {
     for (const question of questionResult.data ?? []) quizTotals.set(question.quiz_id, (quizTotals.get(question.quiz_id) ?? 0) + Number(question.marks));
     const assessments = [
       ...assignments.map((row) => ({ ...row, kind: 'assignment', total: Number(row.total_marks) })),
-      ...quizzes.map((row) => ({ ...row, kind: 'quiz', total: quizTotals.get(row.id) ?? 0 })),
+      ...quizzes.map((row) => ({ ...row, kind: 'quiz', total_marks: quizTotals.get(row.id) ?? 0, total: quizTotals.get(row.id) ?? 0 })),
     ];
     const submissionMap = new Map((submissionsResult.data ?? []).map((row) => [`${row.student_id}:${row.assignment_id}`, row]));
     const attemptMap = new Map((attemptsResult.data ?? []).map((row) => [`${row.student_id}:${row.quiz_id}`, row]));

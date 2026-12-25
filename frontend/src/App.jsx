@@ -13,6 +13,7 @@ const ForgotPasswordPage     = lazy(() => import('./pages/auth/ForgotPasswordPag
 const LoginPage              = lazy(() => import('./pages/auth/LoginPage.jsx'));
 const ResetPasswordPage      = lazy(() => import('./pages/auth/ResetPasswordPage.jsx'));
 const AdminWorkspace         = lazy(() => import('./pages/workspace/AdminWorkspace.jsx'));
+const AdminMarksPage         = lazy(() => import('./pages/workspace/AdminMarksPage.jsx'));
 const CoursesWorkspace       = lazy(() => import('./pages/workspace/CoursesWorkspace.jsx'));
 const StudentMarksPage       = lazy(() => import('./pages/workspace/StudentMarksPage.jsx'));
 const AnnouncementsWorkspace = lazy(() => import('./pages/workspace/AnnouncementsWorkspace.jsx'));
@@ -65,6 +66,7 @@ const NAV_BY_ROLE = {
     { key: 'dashboard', label: 'Dashboard' },
     { key: 'users', label: 'Users' },
     { key: 'courses', label: 'Courses' },
+    { key: 'marks', label: 'Marks' },
     { key: 'announcements', label: 'Announcements' },
     { key: 'complaints', label: 'Complaints' },
   ],
@@ -132,6 +134,10 @@ function Dashboard({ profile, goTo }) {
             <span className="quick-action-icon">{ICONS.courses}</span>
             <span><strong>Manage courses</strong><small>Assign teachers and enroll students</small></span>
           </button>
+          <button type="button" className="quick-action" onClick={() => goTo('marks')}>
+            <span className="quick-action-icon">{ICONS.marks}</span>
+            <span><strong>View marks</strong><small>See student marks in every course</small></span>
+          </button>
           <button type="button" className="quick-action" onClick={() => goTo('complaints')}>
             <span className="quick-action-icon">{ICONS.complaints}</span>
             <span><strong>Review complaints</strong><small>Respond to open and in-review items</small></span>
@@ -180,7 +186,7 @@ function WorkspaceHome() {
         return profile.role === 'admin'
           ? <AdminWorkspace key="courses" section="courses" profileId={profile.id} />
           : <CoursesWorkspace role={profile.role} profileId={profile.id} />;
-      case 'marks': return <StudentMarksPage />;
+      case 'marks': return profile.role === 'admin' ? <AdminMarksPage /> : <StudentMarksPage />;
       case 'announcements': return <AnnouncementsWorkspace role={profile.role} />;
       case 'complaints': return <ComplaintsWorkspace role={profile.role} />;
       case 'profile': return <ProfileWorkspace onProfileUpdated={(changes) => setProfile((value) => ({ ...value, ...changes }))} />;

@@ -51,8 +51,8 @@ router.post('/:id/resources', requireRole('teacher'), validate(courseIdSchema, '
 router.get('/:id/resources', validate(courseIdSchema, 'params'), validate(resourcesQuerySchema, 'query'), resourcesController.list);
 router.get('/:id/assignments', requireRole('teacher', 'student'), validate(assignmentCourseIdSchema, 'params'), validate(assignmentListQuerySchema, 'query'), assignmentsController.listForCourse);
 router.post('/:id/assignments', requireRole('teacher'), validate(assignmentCourseIdSchema, 'params'), validate(createAssignmentSchema), assignmentsController.createForCourse);
-router.get('/:id/gradebook.csv', requireRole('teacher'), validate(courseIdSchema, 'params'), validate(gradebookQuerySchema, 'query'), gradesController.gradebookCsv);
-router.get('/:id/gradebook', requireRole('teacher'), validate(courseIdSchema, 'params'), validate(gradebookQuerySchema, 'query'), gradesController.gradebook);
+router.get('/:id/gradebook.csv', requireRole('admin', 'teacher'), validate(courseIdSchema, 'params'), validate(gradebookQuerySchema, 'query'), gradesController.gradebookCsv);
+router.get('/:id/gradebook', requireRole('admin', 'teacher'), validate(courseIdSchema, 'params'), validate(gradebookQuerySchema, 'query'), gradesController.gradebook);
 router.get('/:id/quizzes', validate(quizIdSchema, 'params'), validate(listQuizzesQuerySchema, 'query'), quizzesController.list);
 router.post('/:id/quizzes', requireRole('teacher'), validate(quizIdSchema, 'params'), validate(createQuizSchema), quizzesController.create);
 router.get('/:id/chat', validate(courseChatParamsSchema, 'params'), validate(chatHistoryQuerySchema, 'query'), chatController.history);
