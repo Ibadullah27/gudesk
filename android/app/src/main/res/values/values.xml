@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GU-DESK</string>
+    <string name="site" translatable="false">https://gudesk-web.vercel.app/</string>
+    <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://gudesk-web.vercel.app\" } }]</string>
+    <color name="crimson">#8B0000</color>
+</resources>

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.gudesk.android",
+      "sha256_cert_fingerprints": ["3C:89:B3:8E:E5:CB:C9:F9:2A:91:31:52:2D:24:F1:63:FC:54:37:DC:FF:A7:68:6A:FA:7A:45:E9:03:11:8D:FE"]
+    }
+  }
+]

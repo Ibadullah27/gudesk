@@ -1,0 +1,36 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "app.gudesk.android"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "app.gudesk.android" // the same name is in frontend/public/.well-known/assetlinks.json
+        minSdk 26 // Android 8 and newer
+        targetSdk 36
+        versionCode 1 // add 1 for every new APK, or phones will not accept the update
+        versionName "1.0"
+    }
+
+    // The key is private, so it is not in this repository. Its place and password come from the environment.
+    def key = System.getenv("GUDESK_KEY")
+    signingConfigs {
+        release {
+            if (key) {
+                storeFile file(key)
+                storeType "PKCS12"
+                storePassword System.getenv("GUDESK_KEY_PASSWORD")
+                keyAlias "gudesk"
+                keyPassword System.getenv("GUDESK_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release { if (key) signingConfig signingConfigs.release }
+    }
+}
+
+dependencies {
+    // Google's library for showing a website as a full screen app.
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0"
+}
