@@ -7,3 +7,5 @@ To build it you need Java 17, Gradle 8.14 and the Android SDK. Set `GUDESK_KEY` 
 The signing key is private and is never committed. Without the same key, phones do not accept an update. Raise `versionCode` for every new APK.
 
 The app fills the whole screen only while `https://gudesk-web.vercel.app/.well-known/assetlinks.json` lists its package name and key fingerprint. Otherwise the browser's address bar shows at the top.
+
+The app is downloaded from the website at `/GU-DESK.apk`. After building a new version, copy the APK to `frontend/public/GU-DESK.apk`.
