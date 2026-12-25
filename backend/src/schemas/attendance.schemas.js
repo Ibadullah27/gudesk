@@ -16,7 +16,7 @@ export const saveAttendanceSchema = z.object({
   date: attendanceDate,
   records: z.array(z.object({
     student_id: z.string().uuid(),
-    status: z.enum(['present', 'absent']),
+    status: z.enum(['present', 'late', 'absent']),
   })).min(1).max(1000),
 }).refine(
   ({ records }) => new Set(records.map(({ student_id }) => student_id)).size === records.length,

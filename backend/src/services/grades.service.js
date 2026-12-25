@@ -8,7 +8,7 @@ function dbError(error) {
   return new AppError(500, 'DATABASE_ERROR', 'The marks request could not be completed.');
 }
 
-function assessmentRow(assessment, value, kind) {
+export function assessmentRow(assessment, value, kind) {
   const status = kind === 'assignment'
     ? value ? value.marks_obtained === null ? 'pending' : 'graded' : 'not_submitted'
     : value ? value.submitted_at ? 'graded' : 'in_progress' : 'not_started';

@@ -14,14 +14,14 @@ export const attendanceRepository = {
       .eq('course_id', courseId).eq('attendance_date', date);
   },
   listCourseTotals(courseId) {
-    return supabaseAdmin.from('attendance_totals').select('student_id,present,total').eq('course_id', courseId);
+    return supabaseAdmin.from('attendance_totals').select('student_id,present,late,total').eq('course_id', courseId);
   },
   save(rows) {
     return supabaseAdmin.from('attendance')
       .upsert(rows, { onConflict: 'course_id,student_id,attendance_date' }).select('student_id');
   },
   listStudentTotals(studentId) {
-    return supabaseAdmin.from('attendance_totals').select('course_id,present,total').eq('student_id', studentId);
+    return supabaseAdmin.from('attendance_totals').select('course_id,present,late,total').eq('student_id', studentId);
   },
   listCourses(ids) {
     if (!ids.length) return Promise.resolve({ data: [], error: null });

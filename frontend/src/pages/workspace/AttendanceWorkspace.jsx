@@ -10,7 +10,9 @@ function today() {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
-/** Mark attendance: choose a course and date, then set each student present or absent. */
+const OPTIONS = [['present', 'Present'], ['late', 'Late'], ['absent', 'Absent']];
+
+/** Mark attendance: choose a course and date, then set each student present, late or absent. */
 export default function AttendanceWorkspace({ role }) {
   const queryClient = useQueryClient();
   const addToast = useToast();
@@ -35,6 +37,7 @@ export default function AttendanceWorkspace({ role }) {
   const statusOf = (row) => draft[row.student.id] ?? row.status;
   const changes = rows.filter((row) => draft[row.student.id] && draft[row.student.id] !== row.status);
   const present = rows.filter((row) => statusOf(row) === 'present').length;
+  const late = rows.filter((row) => statusOf(row) === 'late').length;
   const absent = rows.filter((row) => statusOf(row) === 'absent').length;
 
   function switchSheet(apply) {
@@ -48,6 +51,7 @@ export default function AttendanceWorkspace({ role }) {
     try {
       const records = changes.map((row) => ({ student_id: row.student.id, status: draft[row.student.id] }));
       await apiFetch(`/courses/${courseId}/attendance`, { method: 'PUT', body: JSON.stringify({ date, records }) });
+      queryClient.invalidateQueries({ queryKey: ['students'] });
       await queryClient.invalidateQueries({ queryKey: ['courses', courseId, 'attendance'] });
       setDraft({});
       addToast('Attendance saved.');
@@ -58,7 +62,7 @@ export default function AttendanceWorkspace({ role }) {
     <div className="section-heading"><div>
       <p className="eyebrow">DAILY REGISTER</p>
       <h1 id="attendance-heading">Attendance</h1>
-      <p className="section-subtitle">Choose a course and date, mark each student present or absent, then save.</p>
+      <p className="section-subtitle">Choose a course and date, mark each student present, late or absent, then save.</p>
     </div></div>
 
     <div className="list-toolbar attendance-toolbar">
@@ -77,16 +81,16 @@ export default function AttendanceWorkspace({ role }) {
 
     {rows.length ? <>
       <div className="attendance-summary">
-        <p role="status"><strong>{present}</strong> present · <strong>{absent}</strong> absent · <strong>{rows.length - present - absent}</strong> not marked</p>
+        <p role="status"><strong>{present}</strong> present · <strong>{late}</strong> late · <strong>{absent}</strong> absent · <strong>{rows.length - present - late - absent}</strong> not marked</p>
         <button type="button" className="secondary-button" disabled={busy} onClick={() => setDraft(Object.fromEntries(rows.map((row) => [row.student.id, 'present'])))}>Mark all present</button>
       </div>
       <ul className="attendance-list">{rows.map((row) => {
         const { student, overall } = row;
         const status = statusOf(row);
         return <li className="attendance-row" key={student.id}>
-          <div className="attendance-student"><strong>{student.full_name}</strong><small>{student.roll_no || 'No roll number'} · {overall.total ? `${overall.percentage}% overall (${overall.present} of ${overall.total} days)` : 'No attendance yet'}</small></div>
+          <div className="attendance-student"><strong>{student.full_name}</strong><small>{student.roll_no || 'No roll number'} · {overall.total ? `${overall.percentage}% overall (${overall.attended} of ${overall.total} days)` : 'No attendance yet'}</small></div>
           <div className="attendance-options" role="group" aria-label={`Attendance for ${student.full_name}`}>
-            {['present', 'absent'].map((option) => <button type="button" key={option} className={`attendance-option is-${option}`} aria-pressed={status === option} disabled={busy} onClick={() => setDraft((value) => ({ ...value, [student.id]: option }))}>{option === 'present' ? 'Present' : 'Absent'}</button>)}
+            {OPTIONS.map(([option, label]) => <button type="button" key={option} className={`attendance-option is-${option}`} aria-pressed={status === option} disabled={busy} onClick={() => setDraft((value) => ({ ...value, [student.id]: option }))}>{label}</button>)}
           </div>
         </li>;
       })}</ul>

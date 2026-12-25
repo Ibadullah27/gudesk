@@ -2108,11 +2108,12 @@ h1 em { color: var(--crimson); font-style: normal; }
 .attendance-student small { color: var(--muted); font-size: 12px; }
 .attendance-percentage { color: var(--ink); font: 700 20px var(--heading); }
 .attendance-options { display: flex; gap: 8px; }
-.attendance-option { min-width: 92px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+.attendance-option { min-width: 84px; min-height: 44px; padding: 0 12px; white-space: nowrap; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
 .attendance-option:hover:not(:disabled) { border-color: var(--muted); color: var(--ink); }
 .attendance-option:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
 .attendance-option:disabled { cursor: wait; opacity: .6; }
 .attendance-option.is-present[aria-pressed='true'] { border-color: #15803d; background: #15803d; color: #fff; }
+.attendance-option.is-late[aria-pressed='true'] { border-color: #b45309; background: #b45309; color: #fff; }
 .attendance-option.is-absent[aria-pressed='true'] { border-color: #b91c1c; background: #b91c1c; color: #fff; }
 .attendance-save span { color: var(--muted); font-size: 13px; }
 .attendance-save .primary-button:disabled:not(:focus) { cursor: default; }
@@ -2126,3 +2127,32 @@ h1 em { color: var(--crimson); font-style: normal; }
 [data-theme='dark'] .status-tag.status-rejected { color: #fca5a5; }
 [data-theme='dark'] .status-tag.status-open { color: #fbbf24; }
 [data-theme='dark'] .status-tag.status-in_review { color: #a5b4fc; }
+
+/* ── Student record ── */
+.record-back { justify-self: start; margin-bottom: 20px; }
+.record-back, .record-open { white-space: nowrap; }
+.record-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.5; }
+.record-private { padding-top: 14px; }
+.record-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin: 0 0 40px; }
+.record-stats dt { color: var(--muted); font-size: 13px; font-weight: 500; }
+.record-stats dd { margin: 4px 0 0; color: var(--ink); font: 700 28px var(--heading); font-variant-numeric: tabular-nums; }
+.record-stats dd.record-note { color: var(--muted); font: 500 12px/1.5 'Inter', sans-serif; }
+.record-block { margin-bottom: 44px; }
+.record-block > h2 { margin: 0 0 16px; color: var(--ink); font: 700 20px var(--heading); letter-spacing: -.02em; }
+.record-controls { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.record-controls .filter-label { flex: 1 1 200px; max-width: 360px; }
+.record-year { display: flex; gap: 8px; }
+.record-year .secondary-button { min-height: 44px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.record-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; color: var(--ink); font-size: 13px; font-weight: 500; }
+.legend-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; font-size: 12px; font-weight: 700; }
+.legend-mark:not(:first-child) { margin-left: 10px; }
+.year-calendar { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 32px; margin-top: 24px; }
+.calendar-month h3 { margin: 0 0 8px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.calendar-weekday { padding: 4px 0; color: var(--muted); font-size: 11px; font-weight: 600; text-align: center; }
+.calendar-day { position: relative; display: grid; place-content: center; justify-items: center; min-height: 36px; border-radius: 6px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.calendar-day small { font-size: 10px; font-weight: 700; }
+.calendar-day.is-present, .legend-mark.is-present { background: #15803d; color: #fff; }
+.calendar-day.is-late, .legend-mark.is-late { background: #b45309; color: #fff; }
+.calendar-day.is-absent, .legend-mark.is-absent { background: #b91c1c; color: #fff; }
+.calendar-day.is-present, .calendar-day.is-late, .calendar-day.is-absent { font-weight: 600; }

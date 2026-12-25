@@ -116,9 +116,15 @@ Environment validation fails fast while placeholders remain. `.env` files are ig
 
 ### Attendance
 
-- Admins and course teachers mark students present or absent for any date up to today from the Attendance page (`/admin/attendance`, `/teacher/attendance`). Students see their own percentages and daily record at `/student/attendance`.
+- Admins and course teachers mark students present, late or absent for any date up to today from the Attendance page (`/admin/attendance`, `/teacher/attendance`). Students see their own percentages and daily record at `/student/attendance`.
 - API: `GET/PUT /api/courses/:id/attendance` and `GET /api/me/attendance`. Saving the same date again updates the existing marks.
-- Uses migration `20261225000009_attendance.sql` (table, RLS and totals view). Run it once.
+- Late counts as attended in percentages and is shown separately.
+- Uses migrations `20261225000009_attendance.sql` (table, RLS and totals view) and `20261225000010_attendance_late.sql` (late status). Run each once.
+
+### Student records
+
+- Admins and teachers open a student at `/{role}/students/{id}` to see enrolled classes, marks and a year calendar of attendance. Teachers only find students in their own classes, and see marks and attendance only for those classes.
+- API: `GET /api/students` and `GET /api/students/:id/record?year=`.
 
 ### Phase 7: Grading and marks
 

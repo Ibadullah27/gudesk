@@ -6,8 +6,10 @@ function unwrap({ data, error }) {
   return data;
 }
 
-function withPercentage({ present = 0, total = 0 } = {}) {
-  return { present, total, percentage: total ? Math.round((present / total) * 100) : null };
+/** Late students attended the class, so they count towards the percentage. */
+export function withPercentage({ present = 0, late = 0, total = 0 } = {}) {
+  const attended = present + late;
+  return { present, late, attended, total, percentage: total ? Math.round((attended / total) * 100) : null };
 }
 
 class AttendanceService {
