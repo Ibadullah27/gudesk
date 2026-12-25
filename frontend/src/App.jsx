@@ -14,6 +14,8 @@ const LoginPage              = lazy(() => import('./pages/auth/LoginPage.jsx'));
 const ResetPasswordPage      = lazy(() => import('./pages/auth/ResetPasswordPage.jsx'));
 const AdminWorkspace         = lazy(() => import('./pages/workspace/AdminWorkspace.jsx'));
 const AdminMarksPage         = lazy(() => import('./pages/workspace/AdminMarksPage.jsx'));
+const AttendanceWorkspace    = lazy(() => import('./pages/workspace/AttendanceWorkspace.jsx'));
+const StudentAttendancePage  = lazy(() => import('./pages/workspace/StudentAttendancePage.jsx'));
 const CoursesWorkspace       = lazy(() => import('./pages/workspace/CoursesWorkspace.jsx'));
 const StudentMarksPage       = lazy(() => import('./pages/workspace/StudentMarksPage.jsx'));
 const AnnouncementsWorkspace = lazy(() => import('./pages/workspace/AnnouncementsWorkspace.jsx'));
@@ -48,6 +50,7 @@ const ICONS = {
   users: <Icon><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></Icon>,
   courses: <Icon><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></Icon>,
   marks: <Icon><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></Icon>,
+  attendance: <Icon><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /><path d="M9 16l2 2 4-4" /></Icon>,
   announcements: <Icon><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></Icon>,
   complaints: <Icon><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><line x1="12" y1="7.5" x2="12" y2="11" /><line x1="12" y1="14" x2="12.01" y2="14" /></Icon>,
   profile: <Icon><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></Icon>,
@@ -66,6 +69,7 @@ const NAV_BY_ROLE = {
     { key: 'dashboard', label: 'Dashboard' },
     { key: 'users', label: 'Users' },
     { key: 'courses', label: 'Courses' },
+    { key: 'attendance', label: 'Attendance' },
     { key: 'marks', label: 'Marks' },
     { key: 'announcements', label: 'Announcements' },
     { key: 'complaints', label: 'Complaints' },
@@ -73,12 +77,14 @@ const NAV_BY_ROLE = {
   teacher: [
     { key: 'dashboard', label: 'Dashboard' },
     { key: 'courses', label: 'My courses' },
+    { key: 'attendance', label: 'Attendance' },
     { key: 'announcements', label: 'Announcements' },
     { key: 'complaints', label: 'Complaints' },
   ],
   student: [
     { key: 'dashboard', label: 'Dashboard' },
     { key: 'courses', label: 'My courses' },
+    { key: 'attendance', label: 'My attendance' },
     { key: 'marks', label: 'My marks' },
     { key: 'announcements', label: 'Announcements' },
     { key: 'complaints', label: 'Complaints' },
@@ -186,6 +192,7 @@ function WorkspaceHome() {
         return profile.role === 'admin'
           ? <AdminWorkspace key="courses" section="courses" profileId={profile.id} />
           : <CoursesWorkspace role={profile.role} profileId={profile.id} />;
+      case 'attendance': return profile.role === 'student' ? <StudentAttendancePage /> : <AttendanceWorkspace role={profile.role} />;
       case 'marks': return profile.role === 'admin' ? <AdminMarksPage /> : <StudentMarksPage />;
       case 'announcements': return <AnnouncementsWorkspace role={profile.role} />;
       case 'complaints': return <ComplaintsWorkspace role={profile.role} />;

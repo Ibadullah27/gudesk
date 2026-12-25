@@ -4,6 +4,8 @@ import { authenticate } from '../middleware/authenticate.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validate } from '../middleware/validate.js';
 import { gradebookQuerySchema } from '../schemas/grades.schemas.js';
+import { attendanceController } from '../controllers/attendance.controller.js';
+import { myAttendanceQuerySchema } from '../schemas/attendance.schemas.js';
 import rateLimit from 'express-rate-limit';
 import { profileController } from '../controllers/profile.controller.js';
 import { avatarPathSchema, avatarUploadSchema, profilePasswordSchema, updateProfileSchema } from '../schemas/profile.schemas.js';
@@ -11,6 +13,7 @@ import { avatarPathSchema, avatarUploadSchema, profilePasswordSchema, updateProf
 const router = Router();
 router.use(authenticate, requireRole('admin', 'teacher', 'student'));
 router.get('/marks', requireRole('student'), validate(gradebookQuerySchema, 'query'), gradesController.myMarks);
+router.get('/attendance', requireRole('student'), validate(myAttendanceQuerySchema, 'query'), attendanceController.mine);
 router.get('/profile', profileController.view);
 router.patch('/profile', validate(updateProfileSchema), profileController.update);
 router.post('/profile/photo/upload-url', validate(avatarUploadSchema), profileController.uploadUrl);

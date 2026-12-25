@@ -679,6 +679,7 @@ h1 em { color: var(--crimson); font-style: normal; }
 .panel-form select,
 .panel-form textarea,
 .search-bar input,
+.filter-label input,
 .filter-label select {
   width: 100%;
   min-height: 44px;
@@ -694,6 +695,7 @@ h1 em { color: var(--crimson); font-style: normal; }
 .panel-form select:focus-visible,
 .panel-form textarea:focus-visible,
 .search-bar input:focus-visible,
+.filter-label input:focus-visible,
 .filter-label select:focus-visible {
   outline: none;
   border-color: var(--crimson);
@@ -2091,3 +2093,36 @@ h1 em { color: var(--crimson); font-style: normal; }
 @media (max-width: 860px) {
   .auth-theme-btn { top: 14px; right: 14px; height: 36px; padding: 0 12px; }
 }
+
+/* ── Attendance ── */
+.attendance-toolbar { justify-content: flex-start; margin-bottom: 24px; }
+.attendance-toolbar .filter-label { flex: 1 1 200px; max-width: 360px; }
+.attendance-summary, .attendance-save { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.attendance-summary p { margin: 0; color: var(--muted); font-size: 13px; }
+.attendance-summary strong { color: var(--ink); }
+.attendance-list { list-style: none; margin: 16px 0 24px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); overflow: hidden; }
+.attendance-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.attendance-row:last-child { border-bottom: 0; }
+.attendance-student { display: grid; gap: 4px; min-width: 0; }
+.attendance-student strong { color: var(--ink); font-size: 14px; overflow-wrap: anywhere; }
+.attendance-student small { color: var(--muted); font-size: 12px; }
+.attendance-percentage { color: var(--ink); font: 700 20px var(--heading); }
+.attendance-options { display: flex; gap: 8px; }
+.attendance-option { min-width: 92px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+.attendance-option:hover:not(:disabled) { border-color: var(--muted); color: var(--ink); }
+.attendance-option:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+.attendance-option:disabled { cursor: wait; opacity: .6; }
+.attendance-option.is-present[aria-pressed='true'] { border-color: #15803d; background: #15803d; color: #fff; }
+.attendance-option.is-absent[aria-pressed='true'] { border-color: #b91c1c; background: #b91c1c; color: #fff; }
+.attendance-save span { color: var(--muted); font-size: 13px; }
+.attendance-save .primary-button:disabled:not(:focus) { cursor: default; }
+@media (max-width: 600px) {
+  .attendance-options { width: 100%; }
+  .attendance-option { flex: 1; }
+}
+
+/* Status tags need lighter text on the dark theme to stay readable. */
+[data-theme='dark'] .status-tag.is-active, [data-theme='dark'] .status-tag.status-resolved { color: #4ade80; }
+[data-theme='dark'] .status-tag.status-rejected { color: #fca5a5; }
+[data-theme='dark'] .status-tag.status-open { color: #fbbf24; }
+[data-theme='dark'] .status-tag.status-in_review { color: #a5b4fc; }

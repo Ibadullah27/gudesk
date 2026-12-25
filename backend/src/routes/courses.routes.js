@@ -10,6 +10,8 @@ import { assignmentsController } from '../controllers/assignments.controller.js'
 import { gradesController } from '../controllers/grades.controller.js';
 import { quizzesController } from '../controllers/quizzes.controller.js';
 import { chatController } from '../controllers/chat.controller.js';
+import { attendanceController } from '../controllers/attendance.controller.js';
+import { attendanceQuerySchema, saveAttendanceSchema } from '../schemas/attendance.schemas.js';
 import { gradebookQuerySchema } from '../schemas/grades.schemas.js';
 import { createResourceSchema, resourceUploadUrlSchema, resourcesQuerySchema } from '../schemas/resources.schemas.js';
 import { assignmentListQuerySchema, courseIdSchema as assignmentCourseIdSchema, createAssignmentSchema } from '../schemas/assignments.schemas.js';
@@ -53,6 +55,8 @@ router.get('/:id/assignments', requireRole('teacher', 'student'), validate(assig
 router.post('/:id/assignments', requireRole('teacher'), validate(assignmentCourseIdSchema, 'params'), validate(createAssignmentSchema), assignmentsController.createForCourse);
 router.get('/:id/gradebook.csv', requireRole('admin', 'teacher'), validate(courseIdSchema, 'params'), validate(gradebookQuerySchema, 'query'), gradesController.gradebookCsv);
 router.get('/:id/gradebook', requireRole('admin', 'teacher'), validate(courseIdSchema, 'params'), validate(gradebookQuerySchema, 'query'), gradesController.gradebook);
+router.get('/:id/attendance', requireRole('admin', 'teacher'), validate(courseIdSchema, 'params'), validate(attendanceQuerySchema, 'query'), attendanceController.sheet);
+router.put('/:id/attendance', requireRole('admin', 'teacher'), validate(courseIdSchema, 'params'), validate(saveAttendanceSchema), attendanceController.save);
 router.get('/:id/quizzes', validate(quizIdSchema, 'params'), validate(listQuizzesQuerySchema, 'query'), quizzesController.list);
 router.post('/:id/quizzes', requireRole('teacher'), validate(quizIdSchema, 'params'), validate(createQuizSchema), quizzesController.create);
 router.get('/:id/chat', validate(courseChatParamsSchema, 'params'), validate(chatHistoryQuerySchema, 'query'), chatController.history);

@@ -114,6 +114,12 @@ Environment validation fails fast while placeholders remain. `.env` files are ig
 - Added `supabase/migrations/20261029000007_quiz_attempts.sql`. Run it once in the Supabase SQL Editor before testing quiz attempt endpoints. It provides atomic start/save/submit and question replacement operations with caller identity checks and server time. No prior migration should be rerun.
 - Frontend production build, backend syntax and quiz schema checks pass. Local health returns 200 and unauthenticated quiz routes return 401. Supabase-backed timed attempts and scoring remain to be verified after migration 007 is applied.
 
+### Attendance
+
+- Admins and course teachers mark students present or absent for any date up to today from the Attendance page (`/admin/attendance`, `/teacher/attendance`). Students see their own percentages and daily record at `/student/attendance`.
+- API: `GET/PUT /api/courses/:id/attendance` and `GET /api/me/attendance`. Saving the same date again updates the existing marks.
+- Uses migration `20261225000009_attendance.sql` (table, RLS and totals view). Run it once.
+
 ### Phase 7: Grading and marks
 
 - Teachers can grade or regrade assignment submissions with marks and feedback; the `grade_submission` database function checks teacher course ownership, enforces the assignment maximum, and updates `graded_at` on every save.
